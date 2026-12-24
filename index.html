@@ -304,178 +304,222 @@ body[data-act="3"] .t-reel.playing { background: #1F3FB0; color: #FFFFFF; }
 .c-spec-v { font-size: 14px; color: var(--c-ink); margin-top: 2px; }
 
 /* ============================================================================
-   ACT II: SONY WH-1000XM5 — PARTICLES FLY
+   ACT II: SONY WH-1000XM5 — PARTICLES FLY (FULL SHADER + STEPPED BLOCK)
    ============================================================================ */
 #act-2 {
-  background: radial-gradient(circle at 28% 36%, rgba(255, 255, 255, 0.38) 0%, transparent 48%),
-              linear-gradient(118deg, #D6CDDC 0%, #C9C5D6 28%, #A9B2C8 62%, #97A7BD 100%);
+  background: #FFFFFF;
   color: var(--p-ink);
   font-family: "Inter", system-ui, sans-serif;
 }
+.p-stage {
+  position: absolute;
+  inset: 3px;
+  border-radius: max(18px, calc(26 * var(--u)));
+  overflow: hidden;
+  background: linear-gradient(118deg, #D6CDDC 0%, #C9C5D6 28%, #A9B2C8 62%, #97A7BD 100%);
+}
+.p-frame-overlay {
+  position: absolute;
+  inset: 3px;
+  border-radius: max(18px, calc(26 * var(--u)));
+  box-shadow: 0 0 0 80px #FFFFFF;
+  pointer-events: none;
+  z-index: 22;
+}
 #particles-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2;
+  filter: blur(0px); opacity: 1;
+  transition: filter 0.36s cubic-bezier(0.22, 0.82, 0.28, 1), opacity 0.36s ease;
+}
+#particles-canvas.morph-blur {
+  filter: blur(8px); opacity: 0.72;
 }
 #step-svg {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;
-  filter: drop-shadow(0 -12px 38px rgba(28, 36, 56, 0.11));
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6;
 }
 .p-hud { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
 .p-brand {
-  position: absolute; top: 21px; left: 32px;
-  font-weight: 600; font-size: 13.5px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--p-ink); pointer-events: auto;
-  display: inline-flex; align-items: center; gap: 10px;
+  position: absolute; top: max(18px, calc(22 * var(--u))); left: max(20px, calc(34 * var(--u)));
+  font-weight: 500; font-size: max(13px, calc(15 * var(--u))); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--p-ink); pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 9px;
 }
 .p-brand-dot {
   width: 7px; height: 7px; border-radius: 50%; background: var(--p-blue);
-  box-shadow: 0 0 0 4px rgba(52, 89, 134, 0.16);
 }
 .p-sec-nav {
-  position: absolute; top: 18px; right: 32px;
+  position: absolute; top: max(16px, calc(20 * var(--u))); right: max(20px, calc(34 * var(--u)));
   display: flex; align-items: center; gap: 6px; pointer-events: auto;
-  padding: 4px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(28, 36, 56, 0.08);
 }
 .p-nav-pill {
-  height: 28px; padding: 0 13px; border-radius: 999px;
-  font-size: 12px; font-weight: 500; color: rgba(28, 36, 56, 0.72);
-  transition: all 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  height: max(28px, calc(30 * var(--u))); padding: 0 13px; border-radius: 999px;
+  font-size: max(11.5px, calc(12.5 * var(--u))); font-weight: 500; color: rgba(28, 36, 56, 0.72);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.p-nav-pill:hover { color: var(--p-ink); background: rgba(255, 255, 255, 0.55); }
-.p-nav-pill.on { background: var(--p-ink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(28, 36, 56, 0.22); }
+.p-nav-pill:hover { color: var(--p-ink); background: rgba(255, 255, 255, 0.38); }
+.p-nav-pill.on { background: #FFFFFF; color: var(--p-ink); box-shadow: 0 4px 14px rgba(28, 36, 56, 0.1); }
 .p-cta-pill {
-  height: 28px; padding: 0 14px; border-radius: 999px;
-  background: var(--p-blue); color: #FFFFFF; font-size: 12px; font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.18s ease;
+  height: max(28px, calc(30 * var(--u))); padding: 0 15px; border-radius: 999px;
+  background: var(--p-blue); color: #FFFFFF; font-size: max(11.5px, calc(12.5 * var(--u))); font-weight: 500;
+  transition: background-color 0.2s ease;
 }
-.p-cta-pill:hover { background: var(--p-ink); transform: translateY(-1px); }
+.p-cta-pill:hover { background: var(--p-ink); }
 
-/* Frosted Editorial Glass Cards */
+/* Authentic Particles Fly Glass Cards (rgba(196,208,224,.28) + 1px white inner outline, no backdrop blur) */
 .p-glass {
-  position: absolute; pointer-events: auto;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(196, 208, 224, 0.28));
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  box-shadow: 0 18px 42px rgba(28, 36, 56, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 18px;
-  padding: 18px 20px;
+  position: absolute; pointer-events: auto; text-align: left;
+  background: rgba(196, 208, 224, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+  border-radius: max(14px, calc(18 * var(--u)));
+  padding: max(14px, calc(18 * var(--u))) max(16px, calc(20 * var(--u)));
   color: var(--p-ink);
-  transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-              transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-              left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-              right 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: blur(0px);
+  transition: opacity 0.36s cubic-bezier(0.2, 0.82, 0.25, 1),
+              filter 0.36s cubic-bezier(0.2, 0.82, 0.25, 1),
+              transform 0.36s cubic-bezier(0.2, 0.82, 0.25, 1);
+}
+.p-glass.blur-out {
+  opacity: 0 !important;
+  filter: blur(11px);
+  transform: translateY(8px) scale(0.985);
 }
 .p-eyebrow {
-  font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--p-blue); margin-bottom: 6px;
+  font-family: "DM Mono", monospace; font-size: max(10px, calc(10 * var(--u)));
+  letter-spacing: 0.13em; text-transform: uppercase; color: var(--p-blue); margin-bottom: 5px;
 }
-.p-info-card { top: 84px; left: 32px; width: 292px; }
-.p-info-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; color: var(--p-ink); }
-.p-info-body { font-size: 13px; line-height: 1.56; color: var(--p-body); }
+.p-info-card {
+  top: max(76px, calc(96 * var(--u))); left: max(20px, calc(34 * var(--u)));
+  width: min(300px, calc(310 * var(--u)));
+}
+.p-info-title {
+  font-size: max(14px, calc(15.5 * var(--u))); font-weight: 500; letter-spacing: -0.01em;
+  color: var(--p-ink); margin-bottom: 5px;
+}
+.p-info-body {
+  font-size: max(12.5px, calc(13.5 * var(--u))); line-height: 1.52; color: var(--p-body);
+}
 
-.p-media-card { top: 84px; right: 32px; width: 236px; padding: 10px 10px 13px; }
-.p-media-card.hidden-card { opacity: 0; pointer-events: none; transform: translateY(-10px); }
+/* Media card with corner dark play/pause autoplay button */
+.p-media-card {
+  top: max(76px, calc(96 * var(--u))); right: max(20px, calc(34 * var(--u)));
+  width: min(232px, calc(238 * var(--u))); padding: 10px 10px 12px;
+}
+.p-media-card.hidden-card {
+  opacity: 0; pointer-events: none; filter: blur(10px); transform: translateY(-8px);
+}
+.p-media-wrap {
+  position: relative; width: 100%; height: max(112px, calc(122 * var(--u)));
+  border-radius: 10px; overflow: hidden; margin-bottom: 9px;
+}
 .p-media-img {
-  width: 100%; height: 126px; border-radius: 11px;
-  background-size: cover; background-position: center; margin-bottom: 10px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  width: 100%; height: 100%; background-size: cover; background-position: center;
 }
+.p-play-btn {
+  position: absolute; right: 8px; bottom: 8px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--p-ink); color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.p-play-btn:hover { background: var(--p-blue); transform: scale(1.06); }
 .p-media-cap {
-  font-size: 12.5px; font-weight: 500; color: var(--p-ink);
-  padding: 0 4px; display: flex; align-items: center; justify-content: space-between;
-}
-.p-media-badge {
-  font-family: "DM Mono", monospace; font-size: 9.5px; letter-spacing: 0.08em;
-  color: var(--p-blue); background: rgba(255, 255, 255, 0.6);
-  padding: 2px 7px; border-radius: 999px;
+  font-size: max(12px, calc(12.5 * var(--u))); font-weight: 500; color: var(--p-ink);
+  padding: 0 3px;
 }
 
+/* Section 3 Live Signals + 3-Column Stats Strip */
 .p-signals-card {
-  bottom: 98px; left: 32px; width: 320px;
-  opacity: 0; pointer-events: none; transform: translateY(14px);
+  bottom: max(106px, calc(114 * var(--u))); left: max(20px, calc(34 * var(--u)));
+  width: min(312px, calc(320 * var(--u)));
+  opacity: 0; pointer-events: none; filter: blur(10px); transform: translateY(12px);
 }
-.p-signals-card.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.p-signals-card.show { opacity: 1; pointer-events: auto; filter: blur(0px); transform: translateY(0); }
 .p-sig-head {
   display: flex; align-items: center; gap: 7px;
-  font-family: "DM Mono", monospace; font-size: 10.5px; font-weight: 500;
-  text-transform: uppercase; letter-spacing: 0.12em; color: var(--p-blue);
-  margin-bottom: 10px;
+  font-size: max(11px, calc(11.5 * var(--u))); font-weight: 500;
+  color: var(--p-ink); margin-bottom: 8px;
 }
-.p-sig-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--p-blue);
-  box-shadow: 0 0 0 3px rgba(52, 89, 134, 0.22);
-}
+.p-sig-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--p-blue); }
 .p-sig-row {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.42);
+  padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.32);
 }
-.p-sig-val { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--p-ink); }
+.p-sig-val { font-size: max(19px, calc(21 * var(--u))); font-weight: 500; letter-spacing: -0.02em; color: var(--p-ink); }
 .p-sig-lbl { font-size: 11px; color: var(--p-body); margin-top: 1px; }
 
 .p-stats-bar {
-  bottom: 24px; left: 32px; width: 320px; padding: 12px 16px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  opacity: 0; pointer-events: none; transform: translateY(12px);
+  bottom: max(22px, calc(28 * var(--u))); left: max(20px, calc(34 * var(--u)));
+  width: min(312px, calc(320 * var(--u))); padding: 13px 16px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  opacity: 0; pointer-events: none; filter: blur(10px); transform: translateY(12px);
 }
-.p-stats-bar.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.p-stat-v { font-size: 15px; font-weight: 600; color: var(--p-ink); letter-spacing: -0.01em; }
-.p-stat-k { font-size: 10.5px; color: var(--p-body); margin-top: 2px; }
+.p-stats-bar > div { text-align: left; }
+.p-stats-bar > div + div { border-left: 1px solid rgba(28, 36, 56, 0.14); padding-left: 10px; }
+.p-stats-bar.show { opacity: 1; pointer-events: auto; filter: blur(0px); transform: translateY(0); }
+.p-stat-v { font-size: max(14px, calc(15.5 * var(--u))); font-weight: 500; color: var(--p-ink); }
+.p-stat-k { font-size: 11px; color: var(--p-body); margin-top: 2px; }
 
-/* Minimal Vertical Chapter Dots */
+/* Vertical Chapter Progress Dots */
 .p-dots {
-  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 10px; pointer-events: auto; z-index: 15;
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 9px; pointer-events: auto; z-index: 15;
 }
 .p-dot {
-  width: 7px; height: 7px; border-radius: 999px;
+  width: 6px; height: 6px; border-radius: 999px;
   background: rgba(28, 36, 56, 0.24);
   transition: height 0.28s ease, background-color 0.28s ease;
 }
 .p-dot.on { height: 22px; background: var(--p-ink); }
 
-/* White three-step block text slot */
+/* White Three-Step Block Copy (aligned inside Ondel stepped block) */
 .p-block-copy {
-  position: absolute; bottom: 32px; right: 42px; width: min(440px, 42vw);
+  position: absolute;
+  bottom: max(24px, calc(34 * var(--u)));
+  right: max(26px, calc(44 * var(--u)));
+  width: min(440px, calc(440 * var(--u)));
   z-index: 14; pointer-events: auto;
-  transition: left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-              right 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-              opacity 0.28s ease, transform 0.28s ease;
+  text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start;
+  filter: blur(0px); opacity: 1; transform: translateY(0);
+  transition: opacity 0.34s cubic-bezier(0.2, 0.82, 0.25, 1),
+              filter 0.34s cubic-bezier(0.2, 0.82, 0.25, 1),
+              transform 0.34s cubic-bezier(0.2, 0.82, 0.25, 1);
 }
-.p-block-copy.mirrored { right: auto; left: 42px; }
-.p-block-copy.switching { opacity: 0; transform: translateY(8px); }
+.p-block-copy.mirrored {
+  right: auto;
+  left: max(26px, calc(44 * var(--u)));
+}
+.p-block-copy.switching {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(10px) scale(0.985);
+}
 .p-tag {
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-block;
   padding: 5px 13px; border-radius: 999px;
-  border: 1px solid rgba(28, 36, 56, 0.16);
-  background: #F4F6FA;
-  font-family: "DM Mono", monospace; font-size: 10.5px; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-blue);
-  margin-bottom: 12px;
+  border: 1px solid rgba(28, 36, 56, 0.22);
+  font-size: max(11px, calc(11.5 * var(--u))); font-weight: 500;
+  color: var(--p-ink); margin-bottom: max(10px, calc(14 * var(--u)));
 }
 .p-h2 {
-  font-size: clamp(34px, 4.1vw, 56px); font-weight: 500;
-  line-height: 1.01; letter-spacing: -0.032em; color: var(--p-ink);
-  margin-bottom: 20px;
+  font-size: clamp(32px, calc(54 * var(--u)), 58px); font-weight: 500;
+  line-height: 1.02; letter-spacing: -0.03em; color: var(--p-ink);
+  margin-bottom: max(14px, calc(20 * var(--u)));
 }
 .p-block-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .p-btn-primary {
-  height: 42px; padding: 0 22px; border-radius: 999px;
-  background: var(--p-blue); color: #FFFFFF; font-size: 13px; font-weight: 500;
-  box-shadow: 0 8px 20px rgba(52, 89, 134, 0.24);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  height: max(38px, calc(42 * var(--u))); padding: 0 22px; border-radius: 999px;
+  background: var(--p-blue); color: #FFFFFF; font-size: max(12.5px, calc(13.5 * var(--u))); font-weight: 500;
+  transition: background-color 0.2s ease;
 }
-.p-btn-primary:hover { background: var(--p-ink); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(28, 36, 56, 0.28); }
+.p-btn-primary:hover { background: var(--p-ink); }
 .p-btn-ghost {
-  height: 42px; padding: 0 18px; border-radius: 999px;
-  border: 1px solid rgba(28, 36, 56, 0.2); color: var(--p-ink);
-  font-size: 12.5px; font-weight: 500;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  height: max(38px, calc(42 * var(--u))); padding: 0 18px; border-radius: 999px;
+  border: 1px solid rgba(28, 36, 56, 0.22); color: var(--p-ink);
+  font-size: max(12px, calc(13 * var(--u))); font-weight: 500;
+  transition: background-color 0.2s ease;
 }
-.p-btn-ghost:hover { background: #E6EAF1; border-color: rgba(28, 36, 56, 0.32); }
+.p-btn-ghost:hover { background: #E6EAF1; }
 
 /* Act II Specs Modal */
 .p-modal-bg {
@@ -749,64 +793,70 @@ body[data-act="3"] .t-reel.playing { background: #1F3FB0; color: #FFFFFF; }
      ACT II: SONY WH-1000XM5 — PARTICLES FLY
      ========================================================================== -->
 <section class="act-scene" id="act-2" aria-label="Act II: Sony WH-1000XM5 Particles Fly">
-  <canvas id="particles-canvas"></canvas>
-  <svg id="step-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-    <path id="step-path" fill="#FFFFFF" d=""></path>
-  </svg>
+  <div class="p-stage" id="p-stage">
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+    <svg id="step-svg" aria-hidden="true">
+      <path id="step-path" fill="#FFFFFF" d=""></path>
+    </svg>
 
-  <div class="p-hud">
-    <div class="p-brand"><span class="p-brand-dot" aria-hidden="true"></span>WH-1000XM5</div>
-    <div class="p-sec-nav">
-      <button type="button" class="p-nav-pill on" data-psec="0">Silence</button>
-      <button type="button" class="p-nav-pill" data-psec="1">Acoustics</button>
-      <button type="button" class="p-nav-pill" data-psec="2">Carry</button>
-      <button type="button" class="p-cta-pill" id="p-specs-btn">Specs</button>
-    </div>
-
-    <div class="p-glass p-info-card" id="p-info-card">
-      <div class="p-eyebrow" id="p-info-eyebrow">01 · ACTIVE NOISE CANCELLING</div>
-      <div class="p-info-title" id="p-info-title">Dual-chip silence</div>
-      <div class="p-info-body" id="p-info-body">Integrated Processor V1 and HD Processor QN1 controlling eight microphones in real time.</div>
-    </div>
-
-    <div class="p-glass p-media-card" id="p-media-card">
-      <div class="p-media-img" id="p-media-img"></div>
-      <div class="p-media-cap"><span id="p-media-cap">Eight mics, pure quiet</span><span class="p-media-badge">SONY</span></div>
-    </div>
-
-    <div class="p-glass p-signals-card" id="p-signals-card">
-      <div class="p-sig-head"><span class="p-sig-dot"></span> Live acoustic profile</div>
-      <div class="p-sig-row">
-        <div><div class="p-sig-val">30 hr</div><div class="p-sig-lbl">battery with NC on</div></div>
-        <svg width="120" height="34" viewBox="0 0 120 34"><path id="sig-wave-1" fill="none" stroke="#1C2438" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div class="p-hud">
+      <div class="p-brand"><span class="p-brand-dot" aria-hidden="true"></span>WH-1000XM5</div>
+      <div class="p-sec-nav">
+        <button type="button" class="p-nav-pill on" data-psec="0">Silence</button>
+        <button type="button" class="p-nav-pill" data-psec="1">Acoustics</button>
+        <button type="button" class="p-nav-pill" data-psec="2">Carry</button>
+        <button type="button" class="p-cta-pill" id="p-specs-btn">Explore specs</button>
       </div>
-      <div class="p-sig-row">
-        <div><div class="p-sig-val">8</div><div class="p-sig-lbl">noise-sensing mics</div></div>
-        <svg width="120" height="34" viewBox="0 0 120 34"><path id="sig-wave-2" fill="none" stroke="#345986" stroke-width="1.8" stroke-linecap="round"/></svg>
+
+      <div class="p-glass p-info-card" id="p-info-card">
+        <div class="p-eyebrow" id="p-info-eyebrow">01 · ACTIVE NOISE CANCELLING</div>
+        <div class="p-info-title" id="p-info-title">Dual-chip silence</div>
+        <div class="p-info-body" id="p-info-body">Integrated Processor V1 and QN1.<br>Eight microphones tuned in real time.</div>
       </div>
-    </div>
 
-    <div class="p-glass p-stats-bar" id="p-stats-bar">
-      <div><div class="p-stat-v">30 mm</div><div class="p-stat-k">driver unit</div></div>
-      <div><div class="p-stat-v">250 g</div><div class="p-stat-k">lightweight</div></div>
-      <div><div class="p-stat-v">3 min</div><div class="p-stat-k">for 3 hr play</div></div>
-    </div>
+      <div class="p-glass p-media-card" id="p-media-card">
+        <div class="p-media-wrap">
+          <div class="p-media-img" id="p-media-img"></div>
+          <button type="button" class="p-play-btn" id="p-play-btn" aria-label="Toggle autoplay">▶</button>
+        </div>
+        <div class="p-media-cap" id="p-media-cap">Eight mics, pure quiet</div>
+      </div>
 
-    <div class="p-dots" aria-label="Section progress">
-      <button type="button" class="p-dot on" data-pdot="0" aria-label="Silence"></button>
-      <button type="button" class="p-dot" data-pdot="1" aria-label="Acoustics"></button>
-      <button type="button" class="p-dot" data-pdot="2" aria-label="Carry"></button>
-    </div>
+      <div class="p-glass p-signals-card" id="p-signals-card">
+        <div class="p-sig-head"><span class="p-sig-dot"></span> Live acoustic profile</div>
+        <div class="p-sig-row">
+          <div><div class="p-sig-val">30 hr</div><div class="p-sig-lbl">battery with NC on</div></div>
+          <svg width="136" height="38" viewBox="0 0 136 38"><path id="sig-wave-1" fill="none" stroke="#1C2438" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="p-sig-row">
+          <div><div class="p-sig-val">8</div><div class="p-sig-lbl">noise-sensing mics</div></div>
+          <svg width="136" height="38" viewBox="0 0 136 38"><path id="sig-wave-2" fill="none" stroke="#345986" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+      </div>
 
-    <div class="p-block-copy" id="p-block-copy">
-      <span class="p-tag" id="p-tag">01 / 03 · Noise cancelling</span>
-      <h2 class="p-h2" id="p-h2">Your world,<br>nothing else.</h2>
-      <div class="p-block-actions">
-        <button type="button" class="p-btn-primary" id="p-next-btn">Next: Acoustics →</button>
-        <button type="button" class="p-btn-ghost" id="p-open-specs">View specs</button>
+      <div class="p-glass p-stats-bar" id="p-stats-bar">
+        <div><div class="p-stat-v">30 mm</div><div class="p-stat-k">driver unit</div></div>
+        <div><div class="p-stat-v">250 g</div><div class="p-stat-k">lightweight</div></div>
+        <div><div class="p-stat-v">3 min</div><div class="p-stat-k">for 3 hr play</div></div>
+      </div>
+
+      <div class="p-dots" aria-label="Section progress">
+        <button type="button" class="p-dot on" data-pdot="0" aria-label="Silence"></button>
+        <button type="button" class="p-dot" data-pdot="1" aria-label="Acoustics"></button>
+        <button type="button" class="p-dot" data-pdot="2" aria-label="Carry"></button>
+      </div>
+
+      <div class="p-block-copy" id="p-block-copy">
+        <span class="p-tag" id="p-tag">Noise cancelling</span>
+        <h2 class="p-h2" id="p-h2">Your world,<br>nothing else.</h2>
+        <div class="p-block-actions">
+          <button type="button" class="p-btn-primary" id="p-next-btn">Next: Acoustics →</button>
+          <button type="button" class="p-btn-ghost" id="p-open-specs">View specs</button>
+        </div>
       </div>
     </div>
   </div>
+  <div class="p-frame-overlay" aria-hidden="true"></div>
 
   <div class="p-modal-bg" id="p-modal-bg">
     <div class="p-modal">
@@ -1922,267 +1972,558 @@ const corridorAct = (() => {
 })();
 
 /* ============================================================================
-   ACT II ENGINE: SONY WH-1000XM5 — PARTICLES FLY (LIVE GRAIN MORPH + STEP BLOCK)
+   ACT II ENGINE: SONY WH-1000XM5 — PARTICLES FLY (THREE.JS 0.170.0 GLSL SHADER)
    ============================================================================ */
 const particlesAct = (() => {
+  const stageEl = $('p-stage');
   const canvas = $('particles-canvas');
-  const ctx = canvas.getContext('2d');
+  const stepSvg = $('step-svg');
   const stepPath = $('step-path');
-  const COUNT = window.innerWidth < 768 ? 16000 : 32000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let THREE_P = null;
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let ctx2d = null;
+  let stageW = Math.max(320, window.innerWidth - 6);
+  let stageH = Math.max(320, window.innerHeight - 6);
+  let U = 1;
+  let isTall = false;
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 
   let activeSec = 0;
+  let prevSec = -1;
+  let transT = 1; // 0 -> 1 section transition clock
   let blockProg = 1;
-  let blockDir = 1; // 1 right, -1 mirrored left
-  let mouse = { x: -9999, y: -9999, active: false };
   let wheelLock = 0;
+  let autoplayOn = false;
+  let autoplayTimer = null;
+  let secBlurTimer = null;
 
-  // Particle arrays (x, y, tx, ty, vx, vy, r, g, b, size, seed)
-  const px = new Float32Array(COUNT);
-  const py = new Float32Array(COUNT);
-  const tx = new Float32Array(COUNT);
-  const ty = new Float32Array(COUNT);
-  const cr = new Uint8Array(COUNT);
-  const cg = new Uint8Array(COUNT);
-  const cb = new Uint8Array(COUNT);
-  const tr = new Uint8Array(COUNT);
-  const tg = new Uint8Array(COUNT);
-  const tb = new Uint8Array(COUNT);
-  const pSize = new Float32Array(COUNT);
-  const pSeed = new Float32Array(COUNT);
+  // Magnetic cursor forcefield (112 x 72 half-float DataTexture)
+  const GW = 112, GH = 72;
+  const gridDX = new Float32Array(GW * GH);
+  const gridDY = new Float32Array(GW * GH);
+  const gridGlow = new Float32Array(GW * GH);
+  let pushTex = null;
+  let pushData = null;
+  let useHalfFloat = false;
+  let mouse = { x: -9999, y: -9999, vx: 0, vy: 0, energy: 0, active: false };
 
-  const sampledClouds = [null, null, null];
+  // Per-section particle objects & 2D fallback clouds
+  const gpuMeshes = [null, null, null];
+  const fallbackClouds = [null, null, null];
+  const SEC_META = [
+    { grainsDesktop: 210000, grainsMobile: 95000, growDir: 1.0, footX: 0.5, hazeExit: 0.0, side: 'right', eyebrow: '01 · ACTIVE NOISE CANCELLING' },
+    { grainsDesktop: 280000, grainsMobile: 115000, growDir: 1.0, footX: 0.5, hazeExit: 1.0, side: 'left', eyebrow: '02 · ACOUSTIC ARCHITECTURE' },
+    { grainsDesktop: 225000, grainsMobile: 100000, growDir: -1.0, footX: 0.5, hazeExit: 1.0, side: 'right', eyebrow: '03 · ULTRA-SLIM PORTABILITY' }
+  ];
 
-  function rampColor(lum, origR, origG, origB) {
-    // Ondel / Particles Fly brightness ramp: deep navy -> frosted white rim
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function mulberry32(seed) {
+    return function () {
+      let t = (seed += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function sampleRamp(lum) {
     const stops = [
       [0.00, 14, 22, 44],
-      [0.24, 36, 52, 92],
-      [0.48, 84, 112, 164],
-      [0.72, 150, 176, 220],
-      [0.88, 214, 226, 246],
+      [0.22, 36, 52, 92],
+      [0.45, 84, 112, 164],
+      [0.68, 150, 176, 220],
+      [0.86, 214, 226, 246],
       [1.00, 255, 255, 255]
     ];
-    let r = 255, g = 255, b = 255;
     for (let i = 0; i < stops.length - 1; i++) {
       const a = stops[i], c = stops[i + 1];
       if (lum >= a[0] && lum <= c[0]) {
         const f = (lum - a[0]) / (c[0] - a[0]);
-        r = a[1] + (c[1] - a[1]) * f;
-        g = a[2] + (c[2] - a[2]) * f;
-        b = a[3] + (c[3] - a[3]) * f;
-        break;
+        return [
+          (a[1] + (c[1] - a[1]) * f) / 255,
+          (a[2] + (c[2] - a[2]) * f) / 255,
+          (a[3] + (c[3] - a[3]) * f) / 255
+        ];
       }
     }
-    return [
-      Math.round(r * 0.72 + origR * 0.28),
-      Math.round(g * 0.72 + origG * 0.28),
-      Math.round(b * 0.72 + origB * 0.28)
-    ];
+    return [1, 1, 1];
   }
 
-  function sampleImageToCloud(img, idx) {
-    const off = document.createElement('canvas');
-    const SW = 320, SH = 320;
-    off.width = SW; off.height = SH;
-    const octx = off.getContext('2d');
-    const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
-    let dw = SW, dh = SH, ox = 0, oy = 0;
-    if (aspect > 1) { dh = SW / aspect; oy = (SH - dh) / 2; }
-    else { dw = SH * aspect; ox = (SW - dw) / 2; }
-    octx.drawImage(img, ox, oy, dw, dh);
-    const data = octx.getImageData(0, 0, SW, SH).data;
+  function updateLayout() {
+    stageW = Math.max(320, stageEl.clientWidth || window.innerWidth - 6);
+    stageH = Math.max(320, stageEl.clientHeight || window.innerHeight - 6);
+    isTall = stageW < 1.05 * stageH;
+    U = isTall ? Math.min(stageW / 384, stageH / 838, 1.7) : Math.min(stageW / 1434, stageH / 894);
+    if (renderer && camera) {
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(stageW, stageH, false);
+      camera.left = 0; camera.right = stageW;
+      camera.top = 0; camera.bottom = stageH;
+      camera.updateProjectionMatrix();
+    } else if (ctx2d) {
+      canvas.width = Math.round(stageW * dpr);
+      canvas.height = Math.round(stageH * dpr);
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
 
-    const pts = [];
+  function getPlacementBox(idx) {
+    const mirrored = idx === 1;
+    if (isTall) {
+      const s = Math.min(stageW * 0.84, stageH * 0.44);
+      return [stageW * 0.5, stageH * 0.36, s, s];
+    }
+    const s = Math.min(stageW * 0.50, stageH * 0.78);
+    return [mirrored ? stageW * 0.65 : stageW * 0.35, stageH * 0.50, s, s];
+  }
+
+  /* Authentic Ondel / Particles Fly Three-Step SVG Block with Clamped Corner Fillets */
+  function buildSteppedBlockPath(progress, side) {
+    const p = clamp(progress, 0, 1);
+    if (p <= 0.001) return '';
+    const W = stageW, H = stageH;
+    const rBase = (isTall ? 20 : 27) * U;
+    let w1, h1, w2, h2, w3, h3;
+    if (isTall) {
+      w1 = 162 * U * p; h1 = 270 * U;
+      w2 = 318 * U * p; h2 = 212 * U;
+      w3 = W * p;       h3 = 86 * U;
+    } else {
+      w1 = 292 * U * p; h1 = 354 * U;
+      w2 = 540 * U * p; h2 = 281 * U;
+      w3 = 789 * U * p; h3 = 119 * U;
+    }
+    const mapX = (x) => (side === 'left' ? x : W - x);
+    const s = side === 'left' ? 1 : -1;
+    const y1 = H - h1, y2 = H - h2, y3 = H - h3;
+    const rTop = Math.min(rBase, w1 * 0.45, Math.max(0, y1 * 0.45));
+    const r1 = Math.min(rBase, (w1 - rTop) * 0.48, (y2 - y1) * 0.48);
+    const r2 = Math.min(rBase, (y2 - y1) * 0.48, (w2 - w1) * 0.48);
+    const r3 = Math.min(rBase, (w2 - w1) * 0.48, (y3 - y2) * 0.48);
+    const r4 = Math.min(rBase, (y3 - y2) * 0.48, (w3 - w2) * 0.48);
+    const r5 = Math.min(rBase, (w3 - w2) * 0.48, (H - y3) * 0.48);
+    const rBot = isTall && p > 0.96 ? 0 : Math.min(rBase, (H - y3) * 0.48, Math.max(0, (W - w3) * 0.48));
+    const x0 = mapX(0), x1 = mapX(w1), x2 = mapX(w2), x3 = mapX(w3);
+    const f = (v) => v.toFixed(2);
+    return [
+      `M ${f(x0)} ${f(y1 - rTop)}`,
+      `Q ${f(x0)} ${f(y1)} ${f(x0 + s * rTop)} ${f(y1)}`,
+      `L ${f(x1 - s * r1)} ${f(y1)}`,
+      `Q ${f(x1)} ${f(y1)} ${f(x1)} ${f(y1 + r1)}`,
+      `L ${f(x1)} ${f(y2 - r2)}`,
+      `Q ${f(x1)} ${f(y2)} ${f(x1 + s * r2)} ${f(y2)}`,
+      `L ${f(x2 - s * r3)} ${f(y2)}`,
+      `Q ${f(x2)} ${f(y2)} ${f(x2)} ${f(y2 + r3)}`,
+      `L ${f(x2)} ${f(y3 - r4)}`,
+      `Q ${f(x2)} ${f(y3)} ${f(x2 + s * r4)} ${f(y3)}`,
+      `L ${f(x3 - s * r5)} ${f(y3)}`,
+      `Q ${f(x3)} ${f(y3)} ${f(x3)} ${f(y3 + r5)}`,
+      `L ${f(x3)} ${f(H - rBot)}`,
+      rBot > 0.5 ? `Q ${f(x3)} ${f(H)} ${f(x3 + s * rBot)} ${f(H)}` : `L ${f(x3)} ${f(H)}`,
+      `L ${f(x0)} ${f(H)}`, 'Z'
+    ].join(' ');
+  }
+
+  /* Custom GLSL Shaders (user:particles-fly) */
+  const VERT = `
+    attribute vec2 aPos;
+    attribute vec3 aColor;
+    attribute vec4 aRand;
+    attribute vec2 aFlags;
+
+    uniform float uTime;
+    uniform vec2 uStageSize;
+    uniform float uU;
+    uniform float uDpr;
+    uniform vec4 uBox;
+    uniform float uFormProgress;
+    uniform float uExitProgress;
+    uniform float uGrowDir;
+    uniform float uFootX;
+    uniform float uIsFirstLoad;
+    uniform float uHazeOnExit;
+    uniform float uSheenActive;
+    uniform float uSheenY;
+    uniform float uReducedMotion;
+    uniform sampler2D uPushTex;
+    uniform float uPushHalfFloat;
+
+    varying vec3 vColor;
+    varying float vAlpha;
+    varying float vHaze;
+
+    void main() {
+      vec2 home = vec2(uBox.x + (aPos.x - 0.5) * uBox.z, uBox.y + (aPos.y - 0.5) * uBox.w);
+      vec2 footPos = vec2(uBox.x + (uFootX - 0.5) * uBox.z, uBox.y + (uGrowDir > 0.0 ? -0.45 : 0.45) * uBox.w);
+
+      float yTerm = uGrowDir > 0.0 ? aPos.y : (1.0 - aPos.y);
+      float dxFoot = aPos.x - uFootX;
+      float key = 0.78 * yTerm + 0.72 * dxFoot * dxFoot + (aRand.y * 0.20 - 0.10) + 0.032 * sin(aPos.x * 10.0 + aPos.y * 7.5);
+      float age = uReducedMotion > 0.5 ? 1.0 : clamp((uFormProgress * 1.46 - key) / 0.34, 0.0, 1.0);
+      float invAge = 1.0 - age;
+      float invAge2 = invAge * invAge;
+
+      float ang = aRand.z * 6.2831853;
+      vec2 dir = vec2(cos(ang), sin(ang));
+      vec2 formOffset = invAge2 * (dir * mix(18.0, 88.0, aRand.x) * uU + vec2(0.0, -uGrowDir * 46.0 * uU) + (footPos - home) * 0.35);
+
+      float order = 1.0 - (2.2 * pow(aPos.x - 0.5, 2.0) + 0.45 * aPos.y) + (aRand.y * 0.36 - 0.18) + 0.028 * sin(aPos.x * 11.5 - aPos.y * 8.0);
+      float exitT = uExitProgress <= 0.001 ? 0.0 : clamp((uExitProgress * 1.58 - order * 0.55) / 0.52, 0.0, 1.0);
+      float pull = exitT * exitT * exitT;
+      float midScatter = sin(exitT * 3.14159265);
+      vec2 exitPos = vec2(
+        mix(home.x, uBox.x, pull * 0.62) + dir.x * 22.0 * uU * midScatter,
+        mix(home.y, -40.0 * uU, pull) + dir.y * 15.0 * uU * midScatter
+      );
+
+      vec2 pos = mix(home + formOffset, exitPos, step(0.0001, exitT));
+
+      float live = (1.0 - uReducedMotion) * smoothstep(0.5, 1.0, age) * (1.0 - smoothstep(0.0, 0.25, exitT));
+      float orbitR = mix(0.45, 6.0, aFlags.x) * uU;
+      float tPhase = uTime * (0.75 + aRand.w * 0.85) + aRand.z * 6.2831853;
+      pos += vec2(cos(tPhase), sin(tPhase * 0.92)) * orbitR * live;
+
+      vec2 uv = clamp(pos / max(uStageSize, vec2(1.0)), 0.0, 1.0);
+      vec4 pSample = texture2D(uPushTex, uv);
+      vec2 pushVec = uPushHalfFloat > 0.5 ? pSample.rg : (pSample.rg - 0.5) * 24.0;
+      float pushGlow = pSample.b;
+      float grainMul = mix(0.3, 1.6, aRand.x);
+      float bend = (aRand.z - 0.5) * 0.52;
+      float cb = cos(bend), sb = sin(bend);
+      vec2 bentPush = vec2(pushVec.x * cb - pushVec.y * sb, pushVec.x * sb + pushVec.y * cb);
+      pos += bentPush * grainMul * uU * live;
+
+      float formHaze = uIsFirstLoad > 0.5 ? 0.0 : smoothstep(0.95, 0.12, age);
+      float exitHaze = uExitProgress <= 0.001 ? 0.0 : uHazeOnExit * smoothstep(0.0, 0.35, clamp(uExitProgress * 1.7 - aPos.y * 0.65, 0.0, 1.0));
+      float haze = clamp(max(formHaze, exitHaze), 0.0, 1.0);
+
+      vec3 col = aColor;
+      if (uIsFirstLoad > 0.5) col *= mix(0.42, 1.0, smoothstep(0.0, 0.88, age));
+      col *= 1.0 + 0.13 * sin(uTime * (2.2 + aRand.w * 3.1) + aRand.z * 18.0) * live;
+      float sparkle = step(0.985, aRand.w) * pow(max(0.0, sin(uTime * 3.4 + aRand.y * 25.0)), 6.0) * live;
+      col = mix(col, vec3(1.0), sparkle * 0.85);
+      float band = exp(-pow((aPos.y - uSheenY) / 0.085, 2.0)) * uSheenActive * live;
+      col = mix(col, vec3(0.93, 0.97, 1.0), band * 0.52);
+      col *= (1.0 + 0.55 * pushGlow * live);
+      vec3 hazeCol = vec3(139.0 / 255.0, 167.0 / 255.0, 213.0 / 255.0);
+      col = mix(col, hazeCol, haze * 0.92);
+
+      vAlpha = smoothstep(0.0, 0.16, age) * (1.0 - smoothstep(0.82, 1.0, exitT));
+      vColor = clamp(col, 0.0, 1.0);
+      vHaze = haze;
+
+      float baseSize = mix(1.2, 2.5, aRand.x) * uU * uDpr;
+      gl_PointSize = max(1.0, baseSize * mix(1.0, 5.0, haze));
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 0.0, 1.0);
+    }
+  `;
+
+  const FRAG = `
+    precision mediump float;
+    varying vec3 vColor;
+    varying float vAlpha;
+    varying float vHaze;
+    void main() {
+      if (vAlpha <= 0.002) discard;
+      vec2 c = gl_PointCoord - 0.5;
+      float d = length(c) * 2.0;
+      if (d > 1.0) discard;
+      float crisp = (1.0 - smoothstep(0.68, 1.0, d)) * 0.96;
+      float soft = exp(-d * d * 2.4) * (1.0 - smoothstep(0.82, 1.0, d)) * 0.13;
+      float a = mix(crisp, soft, vHaze) * vAlpha;
+      gl_FragColor = vec4(vColor * a, a);
+    }
+  `;
+
+  function buildGrainsFromImage(img, idx) {
+    const SW = 360, SH = 360;
+    const off = document.createElement('canvas'); off.width = SW; off.height = SH;
+    const octx = off.getContext('2d');
+    const ar = img.naturalWidth / Math.max(1, img.naturalHeight);
+    let dw = SW, dh = SH, ox = 0, oy = 0;
+    if (ar > 1) { dh = SW / ar; oy = (SH - dh) / 2; }
+    else { dw = SH * ar; ox = (SW - dw) / 2; }
+    octx.drawImage(img, ox, oy, dw, dh);
+    const px = octx.getImageData(0, 0, SW, SH).data;
+
+    const valid = [];
     for (let y = 0; y < SH; y++) {
       for (let x = 0; x < SW; x++) {
-        // Exclude bottom-right corner watermark if any
-        if (x > SW * 0.85 && y > SH * 0.85) continue;
+        if (x > SW * 0.84 && y > SH * 0.84) continue;
         const k = (y * SW + x) * 4;
-        const r = data[k], g = data[k + 1], b = data[k + 2];
-        const greenExcess = g - Math.max(r, b);
-        const alpha = 1 - Math.max(0, Math.min(1, (greenExcess - 16) / 145));
-        if (alpha < 0.35) continue;
-        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        const [rr, gg, bb] = rampColor(lum, r, g, b);
-        pts.push([(x / SW) - 0.5, (y / SH) - 0.5, rr, gg, bb]);
+        const r = px[k], g = px[k + 1], b = px[k + 2];
+        const greenEx = g - Math.max(r, b);
+        const alpha = 1 - clamp((greenEx - 14) / 165, 0, 1);
+        if (alpha < 0.32) continue;
+        const dg = Math.min(g, Math.max(r, b) + 12);
+        const lum = (0.299 * r + 0.587 * dg + 0.114 * b) / 255;
+        const rc = sampleRamp(lum);
+        valid.push([
+          x / SW, y / SH,
+          rc[0] * 0.72 + (r / 255) * 0.28,
+          rc[1] * 0.72 + (dg / 255) * 0.28,
+          rc[2] * 0.72 + (b / 255) * 0.28
+        ]);
       }
     }
 
-    const cloud = {
-      x: new Float32Array(COUNT), y: new Float32Array(COUNT),
-      r: new Uint8Array(COUNT), g: new Uint8Array(COUNT), b: new Uint8Array(COUNT)
-    };
-    const len = pts.length || 1;
-    let seed = 1337 + idx * 911;
-    const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const rand = mulberry32(4201 + idx * 7919);
+    const meta = SEC_META[idx];
+    const isPhone = Math.min(window.innerWidth, window.innerHeight) < 600;
+    const total = renderer ? (isPhone ? meta.grainsMobile : meta.grainsDesktop) : 22000;
+    const vLen = valid.length || 1;
 
-    for (let i = 0; i < COUNT; i++) {
-      const p = pts[Math.floor(rand() * len)] || [0, 0, 84, 112, 164];
-      const loose = rand() < 0.14 ? (rand() - 0.5) * 0.08 : (rand() - 0.5) * 0.008;
-      cloud.x[i] = p[0] + loose;
-      cloud.y[i] = p[1] + loose;
-      cloud.r[i] = p[2]; cloud.g[i] = p[3]; cloud.b[i] = p[4];
-    }
-    sampledClouds[idx] = cloud;
-    if (idx === activeSec) applyTargetCloud(idx, false);
-  }
+    if (renderer && THREE_P) {
+      const aPos = new Float32Array(total * 2);
+      const aCol = new Float32Array(total * 3);
+      const aRand = new Float32Array(total * 4);
+      const aFlags = new Float32Array(total * 2);
+      const dummyPos = new Float32Array(total * 3);
 
-  function applyTargetCloud(idx, snap = false) {
-    const cloud = sampledClouds[idx];
-    const W = window.innerWidth, H = window.innerHeight;
-    const mirrored = PARTICLE_SECTIONS[idx].mirrored;
-    const cx = W < 820 ? W * 0.5 : (mirrored ? W * 0.65 : W * 0.35);
-    const cy = W < 820 ? H * 0.38 : H * 0.49;
-    const scale = Math.min(W * 0.52, H * 0.78);
-
-    for (let i = 0; i < COUNT; i++) {
-      if (cloud) {
-        tx[i] = cx + cloud.x[i] * scale;
-        ty[i] = cy + cloud.y[i] * scale;
-        tr[i] = cloud.r[i]; tg[i] = cloud.g[i]; tb[i] = cloud.b[i];
-      } else {
-        const ang = (i / COUNT) * Math.PI * 2;
-        const rad = scale * (0.22 + (i % 100) * 0.002);
-        tx[i] = cx + Math.cos(ang) * rad;
-        ty[i] = cy + Math.sin(ang) * rad;
-        tr[i] = 84; tg[i] = 112; tb[i] = 164;
+      for (let i = 0; i < total; i++) {
+        const p = valid[Math.floor(rand() * vLen)] || [0.5, 0.5, 0.35, 0.45, 0.65];
+        const loose = rand() < 0.16 ? 1.0 : 0.0;
+        const j = loose ? 0.018 : 0.003;
+        aPos[i * 2] = p[0] + (rand() - 0.5) * j;
+        aPos[i * 2 + 1] = p[1] + (rand() - 0.5) * j;
+        aCol[i * 3] = p[2]; aCol[i * 3 + 1] = p[3]; aCol[i * 3 + 2] = p[4];
+        aRand[i * 4] = rand(); aRand[i * 4 + 1] = rand(); aRand[i * 4 + 2] = rand(); aRand[i * 4 + 3] = rand();
+        aFlags[i * 2] = loose; aFlags[i * 2 + 1] = 0;
       }
-      if (snap) {
-        px[i] = tx[i]; py[i] = ty[i];
-        cr[i] = tr[i]; cg[i] = tg[i]; cb[i] = tb[i];
-      }
-    }
-  }
 
-  function updateSteppedBlock(prog, mirrored) {
-    // Pure white three-step corner block in 1440x900 viewBox
-    const p = Math.max(0.05, Math.min(1, prog));
-    const W = 1440, H = 900;
-    const w1 = 560 * p, h1 = 270;
-    const w2 = 420 * p, h2 = 340;
-    const w3 = 260 * p, h3 = 405;
-    let d;
-    if (!mirrored) {
-      d = `M ${W} ${H} L ${W - w1} ${H} L ${W - w1} ${H - h1} Q ${W - w1} ${H - h1 - 20} ${W - w1 + 24} ${H - h1 - 20} L ${W - w2} ${H - h1 - 20} L ${W - w2} ${H - h2} Q ${W - w2} ${H - h2 - 20} ${W - w2 + 24} ${H - h2 - 20} L ${W - w3} ${H - h2 - 20} L ${W - w3} ${H - h3} Q ${W - w3} ${H - h3 - 20} ${W - w3 + 24} ${H - h3 - 20} L ${W} ${H - h3 - 20} Z`;
+      const geo = new THREE_P.BufferGeometry();
+      geo.setAttribute('position', new THREE_P.BufferAttribute(dummyPos, 3));
+      geo.setAttribute('aPos', new THREE_P.BufferAttribute(aPos, 2));
+      geo.setAttribute('aColor', new THREE_P.BufferAttribute(aCol, 3));
+      geo.setAttribute('aRand', new THREE_P.BufferAttribute(aRand, 4));
+      geo.setAttribute('aFlags', new THREE_P.BufferAttribute(aFlags, 2));
+
+      const box = getPlacementBox(idx);
+      const mat = new THREE_P.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: FRAG,
+        transparent: true,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE_P.CustomBlending,
+        blendSrc: THREE_P.OneFactor,
+        blendDst: THREE_P.OneMinusSrcAlphaFactor,
+        uniforms: {
+          uTime: { value: 0 },
+          uStageSize: { value: new THREE_P.Vector2(stageW, stageH) },
+          uU: { value: U },
+          uDpr: { value: dpr },
+          uBox: { value: new THREE_P.Vector4(box[0], box[1], box[2], box[3]) },
+          uFormProgress: { value: idx === activeSec ? 1 : 0 },
+          uExitProgress: { value: 0 },
+          uGrowDir: { value: meta.growDir },
+          uFootX: { value: meta.footX },
+          uIsFirstLoad: { value: idx === 0 ? 1 : 0 },
+          uHazeOnExit: { value: meta.hazeExit },
+          uSheenActive: { value: 0 },
+          uSheenY: { value: -0.3 },
+          uReducedMotion: { value: reducedMotion ? 1 : 0 },
+          uPushTex: { value: pushTex },
+          uPushHalfFloat: { value: useHalfFloat ? 1 : 0 }
+        }
+      });
+      const pts = new THREE_P.Points(geo, mat);
+      pts.frustumCulled = false;
+      pts.visible = idx === activeSec;
+      scene.add(pts);
+      gpuMeshes[idx] = pts;
     } else {
-      d = `M 0 ${H} L ${w1} ${H} L ${w1} ${H - h1} Q ${w1} ${H - h1 - 20} ${w1 - 24} ${H - h1 - 20} L ${w2} ${H - h1 - 20} L ${w2} ${H - h2} Q ${w2} ${H - h2 - 20} ${w2 - 24} ${H - h2 - 20} L ${w3} ${H - h2 - 20} L ${w3} ${H - h3} Q ${w3} ${H - h3 - 20} ${w3 - 24} ${H - h3 - 20} L 0 ${H - h3 - 20} Z`;
+      // 2D fallback grain buffer
+      const cloud = { x: new Float32Array(total), y: new Float32Array(total), c: new Array(total), s: new Float32Array(total) };
+      for (let i = 0; i < total; i++) {
+        const p = valid[Math.floor(rand() * vLen)] || [0.5, 0.5, 0.35, 0.45, 0.65];
+        cloud.x[i] = p[0] + (rand() - 0.5) * 0.008;
+        cloud.y[i] = p[1] + (rand() - 0.5) * 0.008;
+        cloud.c[i] = `rgb(${Math.round(p[2] * 255)},${Math.round(p[3] * 255)},${Math.round(p[4] * 255)})`;
+        cloud.s[i] = 1.2 + rand() * 1.1;
+      }
+      fallbackClouds[idx] = cloud;
     }
-    stepPath.setAttribute('d', d);
   }
 
-  const EYEBROWS = ['01 · ACTIVE NOISE CANCELLING', '02 · ACOUSTIC ARCHITECTURE', '03 · ULTRA-SLIM PORTABILITY'];
+  function updateCursorField(dt) {
+    if (!pushTex || reducedMotion) return;
+    mouse.energy = Math.max(0, mouse.energy - dt * 1.8);
+    const rad = 105 * U;
+    let dirty = false;
+    const rise = 1 - Math.exp(-dt * 13);
+    const decay = 1 - Math.exp(-dt * 3.6);
+    for (let gy = 0; gy < GH; gy++) {
+      const sy = ((gy + 0.5) / GH) * stageH;
+      for (let gx = 0; gx < GW; gx++) {
+        const sx = ((gx + 0.5) / GW) * stageW;
+        const idx = gy * GW + gx;
+        let tdx = 0, tdy = 0, tgl = 0;
+        if (mouse.active && mouse.energy > 0.01) {
+          const dx = sx - mouse.x, dy = sy - mouse.y;
+          const d = Math.hypot(dx, dy);
+          if (d < rad && d > 0.5) {
+            const q = d / rad;
+            const prof = 6.75 * q * (1 - q) * (1 - q) * mouse.energy;
+            tdx = (dx / d) * prof * 14;
+            tdy = (dy / d) * prof * 14;
+            tgl = prof * 0.85;
+          }
+        }
+        const k = Math.abs(tdx) + Math.abs(tdy) > Math.abs(gridDX[idx]) + Math.abs(gridDY[idx]) ? rise : decay;
+        gridDX[idx] += (tdx - gridDX[idx]) * k;
+        gridDY[idx] += (tdy - gridDY[idx]) * k;
+        gridGlow[idx] += (tgl - gridGlow[idx]) * k;
+        if (Math.abs(gridDX[idx]) > 0.01 || Math.abs(gridDY[idx]) > 0.01 || gridGlow[idx] > 0.01) dirty = true;
+        const o = idx * 4;
+        if (useHalfFloat) {
+          pushData[o] = THREE_P.DataUtils.toHalfFloat(gridDX[idx]);
+          pushData[o + 1] = THREE_P.DataUtils.toHalfFloat(gridDY[idx]);
+          pushData[o + 2] = THREE_P.DataUtils.toHalfFloat(gridGlow[idx]);
+          pushData[o + 3] = THREE_P.DataUtils.toHalfFloat(1.0);
+        } else {
+          pushData[o] = clamp(Math.round((gridDX[idx] / 24 + 0.5) * 255), 0, 255);
+          pushData[o + 1] = clamp(Math.round((gridDY[idx] / 24 + 0.5) * 255), 0, 255);
+          pushData[o + 2] = clamp(Math.round(gridGlow[idx] * 255), 0, 255);
+          pushData[o + 3] = 255;
+        }
+      }
+    }
+    if (dirty) pushTex.needsUpdate = true;
+  }
+
   function setSection(idx, snap = false) {
-    activeSec = Math.max(0, Math.min(2, idx));
+    const next = clamp(idx, 0, 2);
+    if (next !== activeSec || snap) {
+      prevSec = snap ? -1 : activeSec;
+      activeSec = next;
+      transT = snap || reducedMotion ? 1 : 0;
+      blockProg = snap || reducedMotion ? 1 : 0.08;
+    }
+
     const s = PARTICLE_SECTIONS[activeSec];
     const copyEl = $('p-block-copy');
+    const infoCard = $('p-info-card');
+    const mediaCard = $('p-media-card');
+
     const applyCopy = () => {
-      $('p-info-eyebrow').textContent = EYEBROWS[activeSec];
+      $('p-info-eyebrow').textContent = SEC_META[activeSec].eyebrow;
       $('p-info-title').textContent = s.infoTitle;
       $('p-info-body').textContent = s.infoBody;
       $('p-media-img').style.backgroundImage = `url('${s.editorial}')`;
       $('p-media-cap').textContent = s.mediaCap;
-      $('p-tag').textContent = `0${activeSec + 1} / 03 · ${s.tag}`;
+      $('p-tag').textContent = s.tag;
       $('p-h2').innerHTML = s.h2;
       $('p-next-btn').textContent = s.nextLabel;
       copyEl.classList.toggle('mirrored', s.mirrored);
-      $('p-media-card').classList.toggle('hidden-card', activeSec === 2);
+      mediaCard.classList.toggle('hidden-card', activeSec === 2);
       $('p-signals-card').classList.toggle('show', activeSec === 2);
       $('p-stats-bar').classList.toggle('show', activeSec === 2);
       copyEl.classList.remove('switching');
+      infoCard.classList.remove('blur-out');
+      mediaCard.classList.remove('blur-out');
+      canvas.classList.remove('morph-blur');
     };
-    if (snap) {
+
+    clearTimeout(secBlurTimer);
+    if (snap || reducedMotion) {
       applyCopy();
     } else {
       copyEl.classList.add('switching');
-      setTimeout(applyCopy, 150);
+      infoCard.classList.add('blur-out');
+      if (activeSec !== 2) mediaCard.classList.add('blur-out');
+      canvas.classList.add('morph-blur');
+      secBlurTimer = setTimeout(applyCopy, 240);
     }
+
     document.querySelectorAll('.p-nav-pill').forEach((b) => {
       b.classList.toggle('on', Number(b.dataset.psec) === activeSec);
     });
     document.querySelectorAll('.p-dot').forEach((d) => {
       d.classList.toggle('on', Number(d.dataset.pdot) === activeSec);
     });
-    blockProg = snap ? 1 : 0.14;
-    applyTargetCloud(activeSec, snap);
-  }
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    applyTargetCloud(activeSec, true);
   }
 
   function update(dt, now) {
-    const W = window.innerWidth, H = window.innerHeight;
-    blockProg += (1 - blockProg) * (1 - Math.exp(-dt / 0.28));
-    updateSteppedBlock(blockProg, PARTICLE_SECTIONS[activeSec].mirrored);
+    const tSec = now * 0.001;
+    if (transT < 1) transT = Math.min(1, transT + dt / 1.35);
+    blockProg += (1 - blockProg) * (1 - Math.exp(-dt / 0.30));
 
-    // Live SVG waveforms for Section 3
+    // Recompute growing three-step white corner block every frame
+    stepSvg.setAttribute('viewBox', `0 0 ${stageW} ${stageH}`);
+    stepPath.setAttribute('d', buildSteppedBlockPath(blockProg, SEC_META[activeSec].side));
+
+    // Live SVG acoustic waveforms in Section 3 (Carry)
     if (activeSec === 2) {
-      const t = now * 0.0022;
-      let d1 = 'M 0 17', d2 = 'M 0 17';
-      for (let x = 0; x <= 120; x += 6) {
-        d1 += ` L ${x} ${(17 + Math.sin(x * 0.08 + t) * 9).toFixed(1)}`;
-        d2 += ` L ${x} ${(17 + Math.sin(x * 0.16 - t * 1.6) * 11 * Math.cos(x * 0.03)).toFixed(1)}`;
+      let d1 = 'M 0 19', d2 = 'M 0 19';
+      for (let x = 0; x <= 136; x += 6) {
+        d1 += ` L ${x} ${(19 + Math.sin(x * 0.07 + tSec * 2.1) * 9.5).toFixed(1)}`;
+        d2 += ` L ${x} ${(19 + Math.sin(x * 0.14 - tSec * 3.4) * 11 * Math.cos(x * 0.025)).toFixed(1)}`;
       }
       $('sig-wave-1').setAttribute('d', d1);
       $('sig-wave-2').setAttribute('d', d2);
     }
 
-    ctx.clearRect(0, 0, W, H);
-    const mirrored = PARTICLE_SECTIONS[activeSec].mirrored;
-    const auraX = W < 820 ? W * 0.5 : (mirrored ? W * 0.65 : W * 0.35);
-    const auraY = W < 820 ? H * 0.38 : H * 0.49;
-    const auraR = Math.min(W, H) * 0.44;
-    const aura = ctx.createRadialGradient(auraX, auraY, auraR * 0.08, auraX, auraY, auraR);
-    aura.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
-    aura.addColorStop(0.55, 'rgba(214, 226, 246, 0.12)');
-    aura.addColorStop(1, 'rgba(214, 226, 246, 0)');
-    ctx.fillStyle = aura;
-    ctx.fillRect(auraX - auraR, auraY - auraR, auraR * 2, auraR * 2);
+    if (renderer && scene && camera) {
+      updateCursorField(dt);
+      const sheenCycle = tSec % 3.75;
+      const sheenActive = activeSec === 0 && sheenCycle < 1.35 ? 1 : 0;
+      const sheenY = -0.15 + (sheenCycle / 1.35) * 1.3;
 
-    const lerp = 1 - Math.exp(-dt / 0.24);
-    const tSec = now * 0.0014;
+      for (let i = 0; i < 3; i++) {
+        const m = gpuMeshes[i];
+        if (!m) continue;
+        const u = m.material.uniforms;
+        const box = getPlacementBox(i);
+        u.uTime.value = tSec;
+        u.uStageSize.value.set(stageW, stageH);
+        u.uU.value = U;
+        u.uBox.value.set(box[0], box[1], box[2], box[3]);
 
-    for (let i = 0; i < COUNT; i++) {
-      const seed = pSeed[i];
-      const ox = Math.cos(tSec + seed) * 1.1;
-      const oy = Math.sin(tSec * 0.9 + seed * 1.3) * 1.1;
-
-      px[i] += (tx[i] + ox - px[i]) * lerp;
-      py[i] += (ty[i] + oy - py[i]) * lerp;
-      cr[i] += (tr[i] - cr[i]) * lerp;
-      cg[i] += (tg[i] - cg[i]) * lerp;
-      cb[i] += (tb[i] - cb[i]) * lerp;
-
-      let rx = px[i], ry = py[i];
-      if (mouse.active) {
-        const dx = rx - mouse.x, dy = ry - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 11000 && d2 > 1) {
-          const d = Math.sqrt(d2);
-          const push = (1 - d / 105) * 26;
-          rx += (dx / d) * push;
-          ry += (dy / d) * push;
+        if (i === activeSec) {
+          m.visible = true;
+          u.uFormProgress.value = prevSec === -1 ? Math.min(1, transT * 1.25) : clamp((transT - 0.18) / 0.82, 0, 1);
+          u.uExitProgress.value = 0;
+          u.uIsFirstLoad.value = prevSec === -1 && i === 0 ? 1 : 0;
+          u.uSheenActive.value = i === 0 ? sheenActive : 0;
+          u.uSheenY.value = sheenY;
+        } else if (i === prevSec && transT < 0.72) {
+          m.visible = true;
+          u.uFormProgress.value = 1;
+          u.uExitProgress.value = clamp(transT / 0.68, 0, 1);
+          u.uSheenActive.value = 0;
+        } else {
+          m.visible = false;
         }
       }
-
-      ctx.fillStyle = `rgb(${cr[i]},${cg[i]},${cb[i]})`;
-      const sz = pSize[i];
-      ctx.fillRect(rx, ry, sz, sz);
+      renderer.render(scene, camera);
+    } else if (ctx2d) {
+      ctx2d.clearRect(0, 0, stageW, stageH);
+      const cloud = fallbackClouds[activeSec];
+      if (cloud) {
+        const box = getPlacementBox(activeSec);
+        for (let i = 0; i < cloud.x.length; i++) {
+          const x = box[0] + (cloud.x[i] - 0.5) * box[2];
+          const y = box[1] + (cloud.y[i] - 0.5) * box[3];
+          ctx2d.fillStyle = cloud.c[i];
+          ctx2d.fillRect(x, y, cloud.s[i], cloud.s[i]);
+        }
+      }
     }
   }
 
   function onWheel(dy) {
     if ($('p-modal-bg').classList.contains('open')) return;
     const now = performance.now();
-    if (now - wheelLock < 650) return;
+    if (now - wheelLock < 720) return;
     if (dy > 24) {
       wheelLock = now;
       if (activeSec < 2) setSection(activeSec + 1);
-      else goToAct(3, { bookIdx: 10 }); // Match cut into WH-1000XM5 book!
+      else goToAct(3, { bookIdx: 10 }); // Match cut into WH-1000XM5 book
     } else if (dy < -24) {
       wheelLock = now;
       if (activeSec > 0) setSection(activeSec - 1);
@@ -2191,20 +2532,36 @@ const particlesAct = (() => {
   }
 
   // Events
-  canvas.addEventListener('pointermove', (e) => {
-    mouse = { x: e.clientX, y: e.clientY, active: true };
+  stageEl.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = stageEl.getBoundingClientRect();
+    const nx = e.clientX - r.left, ny = e.clientY - r.top;
+    const speed = Math.hypot(nx - mouse.x, ny - mouse.y);
+    mouse.x = nx; mouse.y = ny; mouse.active = true;
+    mouse.energy = Math.min(1, mouse.energy + Math.min(0.45, speed * 0.015));
   });
-  canvas.addEventListener('pointerleave', () => { mouse.active = false; });
+  stageEl.addEventListener('pointerleave', () => { mouse.active = false; });
 
   document.querySelectorAll('.p-nav-pill').forEach((b) => {
-    b.addEventListener('click', () => { setSection(Number(b.dataset.psec)); });
+    b.addEventListener('click', () => setSection(Number(b.dataset.psec)));
   });
   document.querySelectorAll('.p-dot').forEach((d) => {
-    d.addEventListener('click', () => { setSection(Number(d.dataset.pdot)); });
+    d.addEventListener('click', () => setSection(Number(d.dataset.pdot)));
   });
   $('p-next-btn').addEventListener('click', () => {
-        if (activeSec < 2) setSection(activeSec + 1);
+    if (activeSec < 2) setSection(activeSec + 1);
     else goToAct(3, { bookIdx: 10 });
+  });
+  $('p-play-btn').addEventListener('click', () => {
+    autoplayOn = !autoplayOn;
+    $('p-play-btn').textContent = autoplayOn ? '❚❚' : '▶';
+    clearInterval(autoplayTimer);
+    if (autoplayOn) {
+      autoplayTimer = setInterval(() => {
+        if (currentAct !== 2) return;
+        setSection((activeSec + 1) % 3);
+      }, 7600);
+    }
   });
   $('p-specs-btn').addEventListener('click', () => $('p-modal-bg').classList.add('open'));
   $('p-open-specs').addEventListener('click', () => $('p-modal-bg').classList.add('open'));
@@ -2213,22 +2570,39 @@ const particlesAct = (() => {
     if (e.target === $('p-modal-bg')) $('p-modal-bg').classList.remove('open');
   });
 
-  function init() {
-    for (let i = 0; i < COUNT; i++) {
-      pSize[i] = i % 9 === 0 ? 2.1 : 1.45;
-      pSeed[i] = (i * 1.6180339) % 6.283;
+  async function init() {
+    try {
+      THREE_P = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+      renderer = new THREE_P.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+      scene = new THREE_P.Scene();
+      camera = new THREE_P.OrthographicCamera(0, stageW, 0, stageH, -100, 100);
+      useHalfFloat = Boolean(THREE_P.HalfFloatType && THREE_P.DataUtils && THREE_P.DataUtils.toHalfFloat);
+      pushData = useHalfFloat ? new Uint16Array(GW * GH * 4) : new Uint8Array(GW * GH * 4);
+      if (!useHalfFloat) {
+        for (let i = 0; i < GW * GH; i++) {
+          pushData[i * 4] = 128; pushData[i * 4 + 1] = 128; pushData[i * 4 + 2] = 0; pushData[i * 4 + 3] = 255;
+        }
+      }
+      pushTex = new THREE_P.DataTexture(pushData, GW, GH, THREE_P.RGBAFormat, useHalfFloat ? THREE_P.HalfFloatType : THREE_P.UnsignedByteType);
+      pushTex.minFilter = THREE_P.LinearFilter;
+      pushTex.magFilter = THREE_P.LinearFilter;
+      pushTex.needsUpdate = true;
+    } catch (_) {
+      renderer = null;
+      ctx2d = canvas.getContext('2d');
     }
-    resize();
+
+    updateLayout();
     PARTICLE_SECTIONS.forEach((sec, idx) => {
       const im = new Image();
-      im.onload = () => sampleImageToCloud(im, idx);
+      im.onload = () => buildGrainsFromImage(im, idx);
       im.src = sec.src;
     });
     setSection(0, true);
   }
 
   return {
-    init, update, resize, onWheel, setSection,
+    init, update, resize: updateLayout, onWheel, setSection,
     getSection: () => activeSec
   };
 })();
@@ -2519,7 +2893,7 @@ function loop(now) {
 
 async function boot() {
   await corridorAct.init();
-  particlesAct.init();
+  await particlesAct.init();
   booksAct.init();
   requestAnimationFrame(loop);
 }
